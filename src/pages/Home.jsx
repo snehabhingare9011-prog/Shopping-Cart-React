@@ -32,14 +32,22 @@ const [loading,setLoading]=useState(false);
   return (
     <div>
        {
-        loading?<Spinner/>:( 
-        posts.length>0?(posts.map((card)=>{
+        loading?<Spinner/>:( <div className="grid grid-cols-4 max-w-6xl mx-auto space-y-10 space-x-5 min-h-[80vh]">
+          { 
+           posts.length>0?(posts.map((card)=>{
         return <Product key={card.id} card={card}></Product>
        })):(
-        <div>No Post Yet</div>
+        <div className="flex justify-center items-center">
+             <div>
+              No Data Found
+            </div>
+        </div>
         )
-       
+          }
+         </div>  
        )
+       
+       
         }
        
     </div>
