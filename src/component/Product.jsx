@@ -15,6 +15,7 @@ dispatch(add(card));
 
 }
 function addToCart(){
+  dispatch(add(card));
 toast.success("Item added Successfully");
 }
  
