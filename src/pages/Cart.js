@@ -6,13 +6,19 @@ import { NavLink } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 
 const Cart = () => {
-  console.log("hello cart")
-  const[totalAmount,setTotalAmount]=useState(0)
+console.log("hello cart")
+const[totalAmount,setTotalAmount]=useState(0)
 const cart=useSelector((state)=>state.cart.cart);
-useEffect(()=>{
-  setTotalAmount(cart.reduce((acc,curr)=>acc+cart.price),0);
 
-},[cart]);
+  useEffect(() => {
+  const total = cart.length > 0
+    ? cart.reduce((acc, curr) => acc + curr.price, 0)
+    : 0;
+
+  setTotalAmount(total);
+}, [cart]);
+
+
 
   return (
     <div>

@@ -7,11 +7,18 @@ import { createSlice } from "@reduxjs/toolkit";
         cart:[]
     },
     reducers:{
-        add:()=>{
+        add:(state,action)=>{
+            const exists = state.cart.find(
+         (item) => item.id === action.payload.id
+          );
+
+         if (!exists) {
+              state.cart.push(action.payload);
+          }
 
         },
-        remove:()=>{
-
+        remove:(state,action)=>{
+            state.cart=state.cart.filter((item)=>item.id!==action.payload);
         }
 
     }
